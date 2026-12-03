@@ -1,0 +1,89 @@
+/* Pawmatch components — ported from the Pawmatch design system's components/bundle.css */
+
+/* Screen accents: a Screen sets data-accent, components read --accent / --accent-soft / --on-accent */
+[data-accent="tangerine"] { --accent: var(--tangerine); --accent-soft: var(--tangerine-soft); --on-accent: var(--on-tangerine); }
+[data-accent="berry"] { --accent: var(--berry); --accent-soft: var(--berry-soft); --on-accent: var(--on-berry); }
+[data-accent="sky"] { --accent: var(--sky); --accent-soft: var(--sky-soft); --on-accent: var(--on-sky); }
+[data-accent="grape"] { --accent: var(--grape); --accent-soft: var(--grape-soft); --on-accent: var(--on-grape); }
+[data-accent="teal"] { --accent: var(--teal); --accent-soft: var(--teal-soft); --on-accent: var(--on-teal); }
+
+.pm-screen { background: var(--surface); color: var(--ink); font-family: var(--font-sans); }
+.pm-icon { flex: none; display: block; }
+
+.pm-btn, .pm-chip, .pm-action, .pm-tab, .pm-field-input { -webkit-tap-highlight-color: transparent; }
+.pm-btn:focus-visible, .pm-chip:focus-visible, .pm-action:focus-visible, .pm-tab:focus-visible, .pm-field-input:focus-visible, .pm-icon-btn:focus-visible, .pm-option:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Button */
+.pm-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-lg); border: 1.5px solid transparent; box-sizing: border-box; font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .15s, transform .1s; }
+.pm-btn:active { transform: scale(.98); }
+.pm-btn[disabled], .pm-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+.pm-btn-lg { height: 56px; padding: 0 var(--space-6); font-size: 16px; }
+.pm-btn-block { display: flex; width: 100%; }
+.pm-btn-primary { background: var(--accent); color: var(--on-accent); }
+.pm-btn-primary:hover { filter: brightness(1.07); }
+.pm-btn-secondary { background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); }
+.pm-btn-secondary:hover { background: var(--surface-sunken); }
+.pm-btn-ghost { background: transparent; color: var(--accent); }
+.pm-btn-ghost:hover { background: var(--accent-soft); }
+
+/* Square icon button (back, filters, theme) */
+.pm-icon-btn { width: 44px; height: 44px; flex: none; border-radius: var(--radius-md); border: 0; background: var(--surface-raised); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+.pm-icon-btn:hover { background: var(--surface-sunken); }
+
+/* ActionButton */
+.pm-action { width: 64px; height: 64px; border-radius: var(--radius-pill); border: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: var(--surface-raised); color: var(--ink-muted); box-shadow: var(--shadow-float); transition: transform .12s; }
+.pm-action:active { transform: scale(.94); }
+.pm-action:disabled { opacity: .45; cursor: not-allowed; }
+.pm-action-like { background: var(--accent); color: var(--on-accent); }
+.pm-action-info { width: 48px; height: 48px; color: var(--accent); }
+
+/* Chip */
+.pm-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1.5px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: var(--font-sans); font-size: 14px; font-weight: 500; cursor: pointer; box-sizing: border-box; }
+.pm-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+
+/* Option row (single choice with a description) */
+.pm-option { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 14px; border-radius: var(--radius-lg); font-family: inherit; cursor: pointer; background: var(--surface-raised); border: 1.5px solid var(--line-strong); text-align: left; width: 100%; }
+.pm-option[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.pm-option-dot { flex: none; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--line-strong); }
+.pm-option[aria-checked="true"] .pm-option-dot { border: 6px solid var(--accent); }
+.pm-option-label { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.pm-option-hint { display: block; font-size: 13px; color: var(--ink-muted); }
+
+/* Badge */
+.pm-badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: 4px 10px; border-radius: var(--radius-sm); font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+.pm-badge-neutral { background: var(--surface-sunken); color: var(--ink); }
+.pm-badge-accent { background: var(--accent-soft); color: var(--accent); }
+.pm-badge-solid { background: var(--accent); color: var(--on-accent); }
+.pm-badge-sun { background: var(--sun); color: var(--on-sun); }
+.pm-badge-success { background: var(--success-soft); color: var(--success); }
+.pm-badge-danger { background: var(--danger-soft); color: var(--danger); }
+.pm-badge-scrim { background: var(--scrim); color: var(--on-scrim); }
+
+/* Field */
+.pm-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans); }
+.pm-field-label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.pm-field-input { width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: var(--radius-md); border: 1.5px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font-family: inherit; font-size: 16px; }
+textarea.pm-field-input { height: auto; min-height: 96px; padding: 12px 14px; resize: vertical; }
+.pm-field-input::placeholder { color: var(--ink-muted); }
+.pm-field-input:focus { border-color: var(--accent); }
+.pm-field-hint { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.pm-field-error .pm-field-input { border-color: var(--danger); }
+.pm-field-error .pm-field-hint { color: var(--danger); font-weight: 600; }
+
+/* DogCard */
+.pm-dogcard { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-xl); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-card); font-family: var(--font-sans); }
+.pm-dogcard-photo { position: relative; min-height: 220px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; overflow: hidden; }
+.pm-dogcard-photo img { object-fit: cover; }
+.pm-dogcard-fit { position: absolute; top: 14px; left: 14px; }
+.pm-dogcard-pos { position: absolute; top: 14px; right: 14px; }
+.pm-dogcard-body { display: flex; flex-direction: column; gap: 10px; padding: var(--space-4) var(--space-5) var(--space-5); }
+.pm-dogcard-name { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.pm-dogcard-age { margin-left: var(--space-2); font-family: var(--font-sans); font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
+.pm-dogcard-meta { margin: 0; display: flex; align-items: center; gap: var(--space-1); font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.pm-dogcard-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-dogcard-bio { margin: 0; font-size: 15px; line-height: 22px; }
+
+/* TabBar */
+.pm-tabbar { display: flex; background: var(--surface-raised); border-top: 1px solid var(--line); padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px)); font-family: var(--font-sans); }
+.pm-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; padding: 0; border: 0; background: none; color: var(--ink-muted); font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.pm-tab[aria-current="page"] { color: var(--accent); font-weight: 700; }
